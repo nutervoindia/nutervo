@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://nutervoindia.github.io/nutervo/sitemap.xml
-
