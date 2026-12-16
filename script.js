@@ -10,10 +10,10 @@
   /* ---------- always-on behaviour (works without GSAP) ---------- */
   var nav = $('#nav'), burger = $('#burger'), mnav = $('#mnav');
   burger.addEventListener('click', function () {
-    burger.classList.toggle('on'); mnav.classList.toggle('on');
+    burger.classList.toggle('on'); mnav.classList.toggle('on'); nav.classList.toggle('menu', mnav.classList.contains('on'));
   });
   $$('#mnav a').forEach(function (a) {
-    a.addEventListener('click', function () { burger.classList.remove('on'); mnav.classList.remove('on'); });
+    a.addEventListener('click', function () { burger.classList.remove('on'); mnav.classList.remove('on'); nav.classList.remove('menu'); });
   });
 
   // slide backgrounds (used on mobile stacked layout)
@@ -85,6 +85,7 @@
 
   /* ---------- GSAP ---------- */
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
   var lenis = null;
   if (typeof window.Lenis !== 'undefined') {
     try {
@@ -181,7 +182,7 @@
 
   /* generic reveals */
   $$('.eyebrow, .h-sec, .sub').forEach(function (el) {
-    if (el.closest('.habit-pin')) return;
+    if (el.closest('.habit-pin, .order-copy')) return;
     gsap.from(el, { y: 40, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
   });
   gsap.from('.habit-copy > *', { y: 40, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.habit', start: 'top 70%' } });

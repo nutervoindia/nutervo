@@ -467,3 +467,56 @@ html{scrollbar-width:thin;scrollbar-color:var(--leaf) #eef3f7}
 .sl-photo .fx{position:absolute;inset:0;pointer-events:none}
 @media (max-width:980px){.sl-photo{width:min(86vw,520px);box-shadow:0 0 0 8px rgba(255,255,255,.16),0 24px 40px -18px rgba(0,0,0,.4)}}
 .who.regions{background:#fff}
+
+/* ---------- v3: one merged range section + phone polish ---------- */
+.rg-cards{display:none;position:relative}
+.swipe-hint,.pdots{display:none}
+@media (max-width:980px){
+  /* phones and tablets get one swipeable card row; desktop keeps the pinned showcase */
+  .showcase{display:none}
+  .range-head{padding:76px 0 22px}
+  .range-head .sub{font-size:1rem}
+  .rg-cards{display:block;padding:0 0 64px;background:#fff}
+  .swipe-hint{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 14px;color:var(--slate);font-family:var(--f-lab);font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+  .swipe-hint span{display:inline-block;color:var(--leaf);animation:nudge 1.4s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+  .pgrid.pcar{--cw:min(80vw,360px);position:relative;margin-inline:calc(50% - 50vw)!important;max-width:100vw;display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:14px;margin:0;padding:10px calc((100vw - var(--cw))/2) 22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;perspective:none}
+  .pgrid.pcar::-webkit-scrollbar{display:none}
+  .pgrid.pcar .pcard{flex:0 0 var(--cw);max-width:none;min-width:0;scroll-snap-align:center;transform:scale(.94);opacity:.72;transform-style:flat;transition:transform .45s var(--ease),opacity .45s,border-color .4s,box-shadow .4s}
+  .pgrid.pcar .pcard.act{transform:scale(1);opacity:1;border-color:var(--c);box-shadow:0 30px 44px -30px var(--c)}
+  .pcar .pbody h3{font-size:1.45rem}
+  .pcar .pbtn{width:100%;justify-content:center;padding:13px 18px;font-size:1rem}
+  .pdots{display:flex;justify-content:center;gap:9px;margin-top:2px}
+  .pdots i{width:9px;height:9px;border-radius:9px;background:#D3DEE8;cursor:pointer;transition:width .35s var(--ease),background .3s}
+  .pdots i.on{width:30px;background:var(--leaf)}
+}
+/* animate only the card that is on screen (saves battery on phones) */
+.io .pcard:not(.live) .ph,.io .pcard:not(.live) .fx *{animation-play-state:paused}
+
+@media (max-width:980px){
+  html,body{overflow-x:hidden}
+  .nav{padding-inline:16px}
+}
+@media (max-width:620px){
+  .stats{grid-template-columns:1fr 1fr;column-gap:16px;row-gap:26px}
+  .stat b{font-size:2.6rem}
+  .stat span{font-size:.95rem}
+  .hero{padding-top:104px;gap:36px}
+  .h-sec{font-size:clamp(1.9rem,8vw,2.6rem)}
+  .range-head,.wrap{width:min(1200px,90vw)}
+  .habit-pin{padding-top:48px}
+  .wa-float{right:14px;bottom:14px;width:54px;height:54px}
+  .wa-float svg{width:28px;height:28px}
+  .foot-giant{display:none}
+}
+
+/* menu open: show the reverse (white) logo on the navy overlay */
+.lg-rev{display:none}
+.nav.menu .lg-main{display:none}
+.nav.menu .lg-rev{display:block}
+.nav.menu{background:transparent!important;box-shadow:none!important}
+@media (max-width:980px){.foot{padding-bottom:90px}}
+@media (max-width:980px){.order-bg .fleaf.l1{top:3%;right:4%;width:56px;height:56px;opacity:.5}}
+.products .swipe-hint{margin-top:20px}
+.swipe-hint{transition:opacity .4s}
+.swipe-hint.gone{opacity:0}

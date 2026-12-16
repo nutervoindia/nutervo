@@ -207,3 +207,44 @@
     wrap.insertAdjacentHTML('beforeend', h);
   });
 })();
+
+/* ---- phone/tablet product carousel: active card, dots, animate only what is on screen ---- */
+(function () {
+  'use strict';
+  var car = document.getElementById('pcar'); if (!car) return;
+  var cards = Array.prototype.slice.call(car.querySelectorAll('.pcard'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('#pdots i'));
+  var hint = document.querySelector('.swipe-hint'), raf = 0, cur = -1;
+  function set(i) {
+    if (i === cur) return; cur = i;
+    cards.forEach(function (c, k) { c.classList.toggle('act', k === i); });
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+  }
+  function nearest() {
+    var mid = car.scrollLeft + car.clientWidth / 2, best = 0, bd = 1e9;
+    cards.forEach(function (c, k) {
+      var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < bd) { bd = d; best = k; }
+    });
+    return best;
+  }
+  car.addEventListener('scroll', function () {
+    if (hint && car.scrollLeft > 12) hint.classList.add('gone');
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = 0; set(nearest()); });
+  }, { passive: true });
+  dots.forEach(function (d, i) {
+    d.addEventListener('click', function () {
+      var c = cards[i];
+      car.scrollTo({ left: c.offsetLeft - (car.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
+    });
+  });
+  set(0);
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('io');
+    var vis = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('live', e.isIntersecting); });
+    }, { threshold: .25 });
+    cards.forEach(function (c) { vis.observe(c); });
+  }
+})();

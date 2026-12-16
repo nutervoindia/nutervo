@@ -60,7 +60,7 @@
 <div class="scroll-progress" id="progress"></div>
 
 <header class="nav scrolled" id="nav">
-  <a class="nav-logo" href="index.html" aria-label="Nutervo home"><img src="assets/logo.png" alt="Nutervo, Nutrition for Life" width="150" height="55"></a>
+  <a class="nav-logo" href="index.html" aria-label="Nutervo home"><img class="lg-main" src="assets/logo.png" alt="Nutervo, Nutrition for Life" width="150" height="55"><img class="lg-rev" src="assets/logo-reverse.png" alt="" width="150" height="55" aria-hidden="true"></a>
   <nav class="nav-links" aria-label="Main">
     <a href="index.html#range">The range</a>
     <a href="index.html#habit">The bottle habit</a>
@@ -110,7 +110,8 @@
       <h2 class="h-sec">Five products, two formats each</h2>
       <p class="sub">Same recipe in a jar for home and a sachet for the bag. Tap a card to ask about stocking.</p>
     </div>
-    <div class="pgrid">
+    <p class="swipe-hint" aria-hidden="true">Swipe to see all five <span>&rarr;</span></p>
+    <div class="pgrid pcar" id="pcar" data-lenis-prevent>
       <article class="pcard rv" style="--c:#B0173F">
         <div class="pimg"><span class="pbadge">150 g · 15 g</span><img src="assets/t-abc.png" alt="ABC Premix jar and sachet" loading="lazy" width="217" height="324"></div>
         <div class="pbody"><span class="ptag">Apple · Beetroot · Carrot</span><h3>ABC Premix</h3><p>Apple, beetroot and carrot in one easy drink mix.</p><a class="pbtn" href="https://wa.me/919249539290?text=Hi%20Nutervo%2C%20I%20am%20interested%20in%20stocking%20ABC%20Premix." target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>Ask about stocking</span></a></div>
@@ -132,6 +133,7 @@
         <div class="pbody"><span class="ptag">Roasted nuts · Seeds</span><h3>Roasted Nut &amp; Seed Mix</h3><p>A crunchy roasted mix of nuts and seeds.</p><a class="pbtn" href="https://wa.me/919249539290?text=Hi%20Nutervo%2C%20I%20am%20interested%20in%20stocking%20Roasted%20Nut%20%26%20Seed%20Mix." target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>Ask about stocking</span></a></div>
       </article>
     </div>
+    <div class="pdots" id="pdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
