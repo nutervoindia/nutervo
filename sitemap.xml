@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nutervo.in/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://nutervo.in/about.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nutervo.in/dealers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nutervo.in/</loc></url>
+  <url><loc>https://nutervo.in/dealers.html</loc></url>
+  <url><loc>https://nutervo.in/about.html</loc></url>
+  <url><loc>https://nutervo.in/abc-pure.html</loc></url>
+  <url><loc>https://nutervo.in/dry-fruit-mix.html</loc></url>
+  <url><loc>https://nutervo.in/multi-millet-mix.html</loc></url>
+  <url><loc>https://nutervo.in/choco-millet.html</loc></url>
+  <url><loc>https://nutervo.in/nut-seed-mix.html</loc></url>
+  <url><loc>https://nutervo.in/abc-nourish.html</loc></url>
+  <url><loc>https://nutervo.in/abc-millet-malt.html</loc></url>
+  <url><loc>https://nutervo.in/nutrigain.html</loc></url>
+  <url><loc>https://nutervo.in/millet-nourish.html</loc></url>
+  <url><loc>https://nutervo.in/nutri-bites-mix.html</loc></url>
+  <url><loc>https://nutervo.in/navara-nourish.html</loc></url>
+  <url><loc>https://nutervo.in/sprouted-ragi-malt.html</loc></url>
 </urlset>
-
