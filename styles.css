@@ -520,3 +520,18 @@ html{scrollbar-width:thin;scrollbar-color:var(--leaf) #eef3f7}
 .products .swipe-hint{margin-top:20px}
 .swipe-hint{transition:opacity .4s}
 .swipe-hint.gone{opacity:0}
+
+/* ---------- new products (Dec 2026) ---------- */
+.pimg.pack{position:relative;height:auto;aspect-ratio:3/2;background:#fff}
+.pimg.pack::before{display:none}
+.pimg.pack img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(1.03);animation:none;object-fit:contain}
+.newrange{width:min(1240px,92vw);margin:0 auto;padding:100px 0 110px}
+.newrange .pgrid .pcard{flex:0 1 calc(25% - 17px);max-width:calc(25% - 17px);min-width:210px}
+.newrange .pimg.pack{aspect-ratio:1/1}
+.pimg.pack+.pbody .psize{color:var(--slate)}
+.pcard .pimg.pack~.pbody .pbtn,.pack+.pbody .pbtn{white-space:nowrap}
+.pcard:has(.pack) .pbadge{top:2px;left:2px;background:var(--navy);color:#fff}
+@media (max-width:980px){.newrange{display:none}.pdots{gap:7px}.pcar .pimg.pack{aspect-ratio:3/2}}
+.pcard:has(.ready) .pbadge{background:#fff;color:var(--navy)}
+.sl-vis.packs .disc{border-radius:44px}
+.sl-vis.packs img{filter:none}
