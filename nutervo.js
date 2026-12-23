@@ -4,12 +4,12 @@
   var $ = function (s, c) { return (c || document).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
   /* header and menu */
-  var head = $('.head'), burger = $('.burger'), menu = $('#menu'), chat = $('.chat'), last = 0;
+  var head = $('.head'), burger = $('.burger'), menu = $('#menu'), chat = $('.chat'), foot = $('.foot'), last = 0;
   function setMenu(o) { menu.classList.toggle('open', o); head.classList.toggle('menu', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); document.body.style.overflow = o ? 'hidden' : ''; }
   burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
-  function onScroll() { var y = window.scrollY; head.classList.toggle('solid', y > 30); head.classList.toggle('up', y > last && y > 300); chat.classList.toggle('in', y > 500); last = y; }
+  function onScroll() { var y = window.scrollY; head.classList.toggle('solid', y > 30); head.classList.toggle('up', y > last && y > 300); chat.classList.toggle('in', y > 500 && foot.getBoundingClientRect().top > innerHeight - 30); last = y; }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   head.addEventListener('focusin', function () { head.classList.remove('up'); });
 
@@ -123,7 +123,6 @@
   /* quiet movement for the rest */
   $$('.why dl div').forEach(function (d) { g.from(d.children, { y: 44, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: d, start: 'top 88%' } }); });
   if ($('.shelf')) g.from('.shelf img', { yPercent: 30, stagger: .08, ease: 'none', scrollTrigger: { trigger: '.deal', start: 'top 85%', end: 'center 55%', scrub: true } });
-  if ($('.big')) g.from('.big', { yPercent: 60, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top 70%', end: 'bottom bottom', scrub: true } });
   $$('.up').forEach(function (e) { if (!e.closest('.head')) g.from(e, { y: 46, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 90%' } }); });
   window.addEventListener('load', function () { ST.refresh(); }); if (document.fonts) document.fonts.ready.then(function () { ST.refresh(); });
   }
